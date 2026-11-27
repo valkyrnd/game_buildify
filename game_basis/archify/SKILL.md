@@ -18,7 +18,7 @@ description: >-
 ## Что фиксируется
 
 1. **Тонкий `AGENTS.md`:** по образцу из [recon_and_rules.md](../gamify/references/recon_and_rules.md) — только проектные инварианты, указатель на целевые спеки и флаг `auto_testify: off`.
-2. **Структура файлов:** `config/` (числа), `specs/` (`overview.md`, `mechanics/*.md`, `entities/*.md`, `fsm/*_fsm.md`, `spec_coreloop.md`, `balance_spec.md`, `module_contract.md`, `style_spec.md`, `bdd/*_bdd.md`, `tasks/*.md`), `WORLD_BIBLE/` (только нужные категории), `story/` (если есть диалоги), `src/` и `tests/` (после `/prototypify`), `GDD.md` (индекс на 4–6 экранов без дублирования текста).
+2. **Структура файлов:** `config/` (числа), `specs/` (`overview.md`, `mechanics/*.md`, `entities/*.md`, `fsm/*_fsm.md`, `spec_coreloop.md`, `balance_spec.md`, `module_contract.md`, `style_spec.md`, `bdd/*_bdd.md`, `tasks/*.md`), `WORLD_BIBLE/` (только нужные категории), `story/` (если есть сюжет/диалоги — в `.md` или формате движка), `src/` и `tests/` (после `/prototypify`), `GDD.md` (индекс на 4–6 экранов без дублирования текста).
 3. **Слои в `specs/module_contract.md`:**
    - `InputAdapter` (опрос ввода и `input_buffer`, без физики и текста).
    - `<Entity>FSM` + `PhysicsWorld` (фиксированный/переданный `dt`, приоритет выходов до `OnUpdate`, чистый `reset_game()`):
@@ -38,6 +38,6 @@ description: >-
      ```
    - `ConfigStore` (все числа и пороги только из `config/`, на старте прототипа — временные значения).
    - `RenderView` + `AudioBus` (реагируют на состояния/события; замена примитивов Серого ящика на графику не меняет `FSM`).
-   - `NarrativeBridge` *(только если есть `story/`)*: синхронизация переменных по словарю DDD, проверка зарегистрированных тегов (`sfx`, `music`, `anim`, `cam`, `command`), блокировка/возврат ввода на границах сцены.
+   - `NarrativeBridge` *(только если есть `story/` — для `.md` или формата движка)*: синхронизация переменных по словарю DDD, проверка зарегистрированных тегов (`sfx`, `music`, `anim`, `cam`, `command`), блокировка/возврат ввода на границах сцены.
 
 Проверь ссылки через [check_basis.py](../gamify/scripts/check_basis.py) и передай архитектуру в [/prototypify](../prototypify/SKILL.md).
