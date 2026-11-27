@@ -5,116 +5,39 @@ description: >-
   псевдокоде, который переносится в любой игровой движок и язык.
 ---
 
-# Команда `/archify` • Движок-независимая архитектура на каждом этапе
+# `/archify` • Движок-независимая архитектура проекта
 
-> **Оркестратор:** [gamify](../gamify/SKILL.md) • **Планирование:** [planify](../planify/SKILL.md) • **Далее (выбор стека и сборка):** [prototypify](../prototypify/SKILL.md)
+> [gamify](../gamify/SKILL.md) • Планирование: [planify](../planify/SKILL.md) • Далее (выбор стека и сборка): [prototypify](../prototypify/SKILL.md)
 
-## Задача команды
+## Запреты
 
-Зафиксировать чистую структуру проекта, границы модулей, потоки данных и
-**универсальный псевдокод** логики **до выбора конкретного игрового движка, ЯП
-или библиотек**. Архитектура строится так, чтобы её можно было без переделки
-реализовать в Godot, Unity, Unreal, GameMaker, Phaser или на любом другом стеке
-на следующем шаге в [/prototypify](../prototypify/SKILL.md).
+1. Не привязывайся к конкретному движку, ЯП или API (никаких `MonoBehaviour`, `Node2D`, `Phaser.Scene`, `location.reload()`, `setInterval`).
+2. Все сниппеты логики пиши только универсальным псевдокодом.
+3. 1 объект/механика = 1 документ/модуль; в существующем проекте сначала запусти короткий Recon по [recon_and_rules.md](../gamify/references/recon_and_rules.md) и не меняй несвязанные файлы.
 
-### Жёсткие запреты
+## Что фиксируется
 
-1. **Запрещено привязывать архитектуру к конкретному движку, ЯП или API.**
-   Не пиши `MonoBehaviour`, `Node2D`, `Phaser.Scene`, `location.reload()` или
-   `setInterval`.
-2. **Все сниппеты логики — только на универсальном псевдокоде**, который
-   однозначно транслируется в любой язык программирования.
-3. **Один объект — один документ/модуль:** запрещено смешивать разные
-   механики, сущности или слои (ввод, симуляция, данные, рендер, диалоги) в
-   одном монолитном контракте.
-
----
-
-## Автоопределение состояния проекта
-
-При запуске в существующем проекте проверь, какие файлы уже созданы в `specs/`,
-`WORLD_BIBLE/` и `config/`. Дополняй или обновляй архитектуру ровно для
-текущей задачи, не ломая уже утверждённые контракты.
-
----
-
-## Архитектура проекта (логическая схема, не привязанная к стеку)
-
-```text
-project_root/
-├── AGENTS.md                        # Инварианты архитектуры, правила TDD/BDD и флаг auto_testify
-├── GDD.md                           # Сжатый индексный диздок со ссылками (финальный слой)
-├── config/
-│   └── balance_config.json          # Схема всех чисел механик, сущностей и порогов (или config/*.json)
-├── specs/
-│   ├── overview.md                  # Первичный анализ, MDA, Core Loop, Kill-list, словарь DDD
-│   ├── mechanics/<mechanic_id>.md   # По файлу на каждую механику
-│   ├── entities/<entity_id>.md      # По файлу на каждую игровую сущность
-│   ├── fsm/<id>_fsm.md              # Отдельная таблица FSM, матрица и псевдокод на объект
-│   ├── spec_coreloop.md             # Глобальные состояния и псевдокод reset_game()
-│   ├── balance_spec.md              # Мастер-таблица TTK/EHP и экономики
-│   ├── module_contract.md           # Движок-независимые границы модулей и реестр событий/тегов
-│   ├── style_spec.md                # Контракт визуала (проекция, 4-цветная схема, запреты)
-│   ├── bdd/<scope>_bdd.md           # Пофайловые сценарии «Дано — Когда — Тогда»
-│   └── tasks/<task_id>.md           # Постановка задач (S1..S6, доработки)
-├── WORLD_BIBLE/                     # Адаптивная база знаний (только нужные категории, 1 объект = 1 файл)
-│   ├── README.md                    # Индекс ссылок мира
-│   ├── setting.md                   # Сеттинг, законы/табу и «Цена и слабости»
-│   └── [<категории_игры>/]          # characters/, <group_type>/, locations/, entities/, scenes/, timeline.md
-├── story/                           # Модульные сценарии (если в игре есть диалоги)
-├── src/                             # Код выбранного стека (создаётся после /prototypify)
-└── tests/                           # Автотесты и balance_sim (создаются после /prototypify)
-```
-
----
-
-## Слои `specs/module_contract.md` и универсальный псевдокод
-
-Зафиксируй разделение системы на изолированные логические модули (одна
-ответственность на модуль):
-
-1. **Слой ввода (`InputAdapter`):** опрос команд игрока и буфер раннего нажатия (`input_buffer`); ничего не знает о физике и тексте сцен.
-2. **Слой симуляции и состояний (`<Entity>FSM` + `PhysicsWorld`):**
-   - Работает строго с фиксированным или переданным шагом времени `dt`, без привязки к частоте кадров.
-   - Псевдокод цикла и сброса попытки (`reset_game`):
+1. **Тонкий `AGENTS.md`:** по образцу из [recon_and_rules.md](../gamify/references/recon_and_rules.md) — только проектные инварианты, указатель на целевые спеки и флаг `auto_testify: off`.
+2. **Структура файлов:** `config/` (числа), `specs/` (`overview.md`, `mechanics/*.md`, `entities/*.md`, `fsm/*_fsm.md`, `spec_coreloop.md`, `balance_spec.md`, `module_contract.md`, `style_spec.md`, `bdd/*_bdd.md`, `tasks/*.md`), `WORLD_BIBLE/` (только нужные категории), `story/` (если есть диалоги), `src/` и `tests/` (после `/prototypify`), `GDD.md` (индекс на 4–6 экранов без дублирования текста).
+3. **Слои в `specs/module_contract.md`:**
+   - `InputAdapter` (опрос ввода и `input_buffer`, без физики и текста).
+   - `<Entity>FSM` + `PhysicsWorld` (фиксированный/переданный `dt`, приоритет выходов до `OnUpdate`, чистый `reset_game()`):
      ```text
      MODULE CoreLoop:
        ENUM GameState = { MENU, PLAYING, PAUSED, GAME_OVER, VICTORY }
-
        FUNCTION tick(dt, input):
          IF current_state != PLAYING: RETURN
-         IF simultaneous_death_and_win():
-           resolve_by_priority(spec_coreloop.priority_rule)
+         IF simultaneous_death_and_win(): resolve_by_priority()
          step_all_fsms(dt, input)
          step_physics_and_collisions(dt)
-
        FUNCTION reset_game():
          clear_active_entities_and_projectiles()
-         reset_all_timers_and_counters_from(config)
+         reset_timers_and_counters_from(config)
          set_all_fsms_to_initial_state()
          current_state = PLAYING
      ```
-3. **Слой данных (`ConfigStore`):** единый источник всех числовых коэффициентов, таймингов, урона, цен и порогов сцен; в коде симуляции запрещены зашитые числа (на этапе первого прототипа кладутся стартовые значения).
-4. **Слой представления (`RenderView` и `AudioBus`):** читает только текущие состояния и события симуляции; замена примитивов Серого ящика на 2D/3D-графику и шейдеры не затрагивает `FSM` и `PhysicsWorld`.
-5. **Слой нарратива (`NarrativeBridge`, опционально — если есть `story/`):**
-   - Синхронизирует переменные состояния по словарю DDD.
-   - Принимает только зарегистрированные в `module_contract.md` события/теги (`sfx`, `music`, `anim`, `cam`, `command`); неизвестный тег считается ошибкой теста.
-   - На входе/выходе диалога переключает режим ввода симуляции.
+   - `ConfigStore` (все числа и пороги только из `config/`, на старте прототипа — временные значения).
+   - `RenderView` + `AudioBus` (реагируют на состояния/события; замена примитивов Серого ящика на графику не меняет `FSM`).
+   - `NarrativeBridge` *(только если есть `story/`)*: синхронизация переменных по словарю DDD, проверка зарегистрированных тегов (`sfx`, `music`, `anim`, `cam`, `command`), блокировка/возврат ввода на границах сцены.
 
----
-
-## Инварианты для `AGENTS.md` и структура `GDD.md`
-
-1. В `AGENTS.md` (до выбора стека) фиксируются архитектурные запреты:
-   - запрет на `bool`-флаги вместо FSM;
-   - запрет на смешивание симуляции, рендера, UI и данных;
-   - запрет на магические числа вне `config/`;
-   - флаг автопроверки `auto_testify: off` (переключается командой `/testify`).
-2. **`GDD.md` (индексный документ на 4–6 экранов):** собирает ссылки на
-   `specs/overview.md`, `WORLD_BIBLE/setting.md`, `specs/mechanics/*.md`,
-   `specs/fsm/*_fsm.md`, `specs/balance_spec.md`, `specs/style_spec.md`, `config/`
-   и `story/` без дублирования текста.
-
-**Следующий шаг:** после фиксации `specs/module_contract.md`, схемы `config/` и
-псевдокода логики запускается [/prototypify](../prototypify/SKILL.md) — выбор
-технологического стека, установка нужных MCP и ваншот-сборка прототипа.
+Проверь ссылки через [check_basis.py](../gamify/scripts/check_basis.py) и передай архитектуру в [/prototypify](../prototypify/SKILL.md).
