@@ -27,4 +27,4 @@ description: >-
 
 1. До выбора стека: [specify](../specify/SKILL.md) ↔ [worldify](../worldify/SKILL.md) → [sdd-verify](../sdd-verify/SKILL.md) ↔ [world-verify](../world-verify/SKILL.md) → [planify](../planify/SKILL.md) ↔ [archify](../archify/SKILL.md).
 2. Выбор стека + MCP (с согласия) + техплан + ваншот-прототип: [prototypify](../prototypify/SKILL.md).
-3. Итерации: [addify](../addify/SKILL.md) (геймплей), [beautify](../beautify/SKILL.md) (графика, модели, Blender MCP, Nano Banana, шейдеры), [testify](../testify/SKILL.md) (проверка фичи и `auto_testify`).
+3. Итерации: [addify](../addify/SKILL.md) (геймплей), [beautify](../beautify/SKILL.md) (графика: модели, 3D/2D-инструменты вроде Blender MCP или Nano Banana, шейдеры), [testify](../testify/SKILL.md) (проверка фичи и `auto_testify`).
