@@ -9,6 +9,11 @@ description: >-
 
 > [gamify](../gamify/SKILL.md) • Вход: [sdd-verify](../sdd-verify/SKILL.md), [world-verify](../world-verify/SKILL.md) • Архитектура: [archify](../archify/SKILL.md) • Далее: [prototypify](../prototypify/SKILL.md)
 
+## Что читать на входе
+
+- Из `/specify` и `/sdd-verify`: `specs/overview.md`, `specs/mechanics/*.md`, `specs/entities/*.md`.
+- Из `/worldify` и `/world-verify`: `WORLD_BIBLE/setting.md`, а при наличии сцен — `WORLD_BIBLE/scenes/*.md` и `WORLD_BIBLE/scenes/*_draft.md`.
+
 ## Запреты и Fallback
 
 1. Не зашивать API движка и ЯП (движок выбирается позже в [/prototypify](../prototypify/SKILL.md)).

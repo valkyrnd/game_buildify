@@ -22,7 +22,7 @@ description: >-
 
 ## Порядок проверки указанного функционала
 
-1. **Точечный поиск:** найди по запросу пользователя целевые `specs/fsm/`, `specs/bdd/<scope>_bdd.md`, `src/` и `tests/` (в большом проекте — через короткий Recon по [recon_and_rules.md](../gamify/references/recon_and_rules.md)). При отсутствии BDD на эту фичу сформулируй 2–4 сценария `Дано — Когда — Тогда`.
+1. **Точечный поиск:** найди по запросу пользователя целевые файлы через Recon ([recon_and_rules.md](../gamify/references/recon_and_rules.md)) — `AGENTS.md`, `specs/fsm/*_fsm.md`, `specs/spec_coreloop.md`, `specs/module_contract.md`, `specs/bdd/<scope>_bdd.md`, `specs/style_spec.md` (для графики), `story/` (для сцен), `src/` и `tests/`. При отсутствии BDD на эту фичу сформулируй 2–4 сценария `Дано — Когда — Тогда`.
 2. **Фактический прогон:**
    - запусти целевые автотесты (и при изменении документов/конфигов — [check_basis.py](../gamify/scripts/check_basis.py));
    - запусти билд/сцену через CLI или MCP и проверь отсутствие ошибок в консоли;

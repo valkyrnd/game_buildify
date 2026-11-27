@@ -9,8 +9,9 @@ description: >-
 
 > [gamify](../gamify/SKILL.md) • Назад: [worldify](../worldify/SKILL.md) • Параллельно: [sdd-verify](../sdd-verify/SKILL.md) • Далее: [planify](../planify/SKILL.md), [archify](../archify/SKILL.md)
 
-## Режим запуска и экономия контекста
+## Что читать и режим запуска
 
+- **Вход:** `WORLD_BIBLE/setting.md`, `WORLD_BIBLE/README.md`, отдельные файлы `WORLD_BIBLE/*/*.md`, `WORLD_BIBLE/scenes/<id>.md` и `WORLD_BIBLE/scenes/<id>_draft.md` (от `/worldify`); для проверки стыков — `specs/overview.md`, `specs/mechanics/*.md`, `specs/entities/*.md` (от `/specify`) и `specs/fsm/*_fsm.md` (если уже есть).
 - Запускайся **отдельным субагентом со свежим контекстом** по правилам [recon_and_rules.md](../gamify/references/recon_and_rules.md). В существующем проекте сначала собери список файлов через узкий Recon или проверь ссылки скриптом [check_basis.py](../gamify/scripts/check_basis.py).
 - Не требуй категорий, отсутствующих в профиле мира игры, не пропускай файлы-«свалки» и не переписывай сцену новой «водой».
 - **Fallback:** если `WORLD_BIBLE/` ещё нет — проверь приложенный пользователем текст по применимым фильтрам и предложи оформить через [/worldify](../worldify/SKILL.md) (если текста нет — остановись).

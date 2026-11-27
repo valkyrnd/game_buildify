@@ -9,8 +9,9 @@ description: >-
 
 > [gamify](../gamify/SKILL.md) • Назад: [specify](../specify/SKILL.md) • Параллельно: [world-verify](../world-verify/SKILL.md) • Далее: [planify](../planify/SKILL.md), [archify](../archify/SKILL.md)
 
-## Режим запуска и экономия контекста
+## Что читать и режим запуска
 
+- **Вход:** `specs/overview.md`, `specs/mechanics/*.md`, `specs/entities/*.md` (от `/specify`), плюс `WORLD_BIBLE/setting.md` и `WORLD_BIBLE/scenes/*.md` (если есть, от `/worldify`).
 - Запускайся **отдельным субагентом со свежим контекстом** (без истории диалога автора) по правилам [recon_and_rules.md](../gamify/references/recon_and_rules.md). Если отдельный агент недоступен — не зацикливайся и честно отметь это.
 - Запрещено писать код реализации, додумывать ответы за автора и пропускать файлы-«свалки».
 - **Fallback:** если `specs/` ещё пуст — проверь текст из сообщения пользователя и предложи оформить через [/specify](../specify/SKILL.md) (если текста нет — остановись).

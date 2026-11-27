@@ -9,6 +9,10 @@ description: >-
 
 > [gamify](../gamify/SKILL.md) • Планирование: [planify](../planify/SKILL.md) • Далее (выбор стека и сборка): [prototypify](../prototypify/SKILL.md)
 
+## Что читать на входе
+
+- `specs/overview.md`, `specs/mechanics/*.md`, `specs/entities/*.md` (от `/specify`), `specs/fsm/*_fsm.md`, `specs/spec_coreloop.md`, `specs/balance_spec.md` (от `/planify`), `WORLD_BIBLE/setting.md` и `WORLD_BIBLE/README.md` (от `/worldify`).
+
 ## Запреты
 
 1. Не привязывайся к конкретному движку, ЯП или API (никаких `MonoBehaviour`, `Node2D`, `Phaser.Scene`, `location.reload()`, `setInterval`).
